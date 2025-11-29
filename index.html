@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limbah B3: Waspada Bahaya di Sekitar Kita 🌸</title>
+    <style>
+        /* CSS Dasar dan Gaya Jepang/Sakura */
+        body {
+            font-family: 'Yu Gothic UI', 'Segoe UI', sans-serif; /* Font modern & Jepang */
+            background-color: #fce4ec; /* Pink muda/Sakura */
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8; /* Baris lebih renggang */
+            overflow-x: hidden; /* Mencegah scroll horizontal dari animasi */
+
+            /* Latar Belakang Kota Jepang */
+            background-image: url('japanese_city_bg.jpg'); /* Ganti dengan URL gambar kota Jepang Anda */
+            background-size: cover; /* Menutupi seluruh area */
+            background-position: center;
+            background-attachment: fixed; /* Latar belakang tetap saat scroll */
+            position: relative; /* Penting untuk overlay */
+        }
+
+        /* Overlay untuk membuat teks lebih mudah dibaca */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.6); /* Overlay putih semi-transparan */
+            z-index: -1; /* Di belakang konten utama */
+        }
+
+        .container {
+            width: 85%; /* Sedikit lebih lebar */
+            max-width: 1000px; /* Lebar maksimum */
+            margin: 30px auto;
+            overflow: hidden;
+            background-color: rgba(255, 255, 255, 0.95); /* Latar belakang lebih solid */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* Bayangan lebih jelas */
+            padding: 30px;
+            border-radius: 20px; /* Sudut lebih membulat */
+            position: relative; /* Penting untuk z-index */
+            z-index: 1; /* Di atas background dan animasi */
+        }
+
+        header {
+            background-color: #ff69b4; /* Pink cerah */
+            color: white;
+            padding: 40px 20px;
+            border-bottom: 5px solid #f08080; /* Garis bawah lebih tebal */
+            text-align: center;
+            border-radius: 15px 15px 0 0; /* Sudut lebih membulat */
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3em; /* Ukuran font lebih besar */
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px #c71585; /* Bayangan teks lebih kuat */
+        }
+        header p {
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+
+        .section-title {
+            color: #c71585; /* Ungu/Pink tua */
+            border-bottom: 3px solid #ffb6c1; /* Garis pemisah lebih tebal */
+            padding-bottom: 10px;
+            margin-top: 35px;
+            margin-bottom: 25px;
+            font-size: 2.2em; /* Ukuran font lebih besar */
+            text-align: center;
+        }
+
+        .b3-item {
+            border: 1px solid #ffb6c1;
+            padding: 20px; /* Padding lebih besar */
+            margin-bottom: 15px;
+            border-radius: 10px;
+            background-color: #fffafa; /* Putih bersih */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Bayangan lembut */
+        }
+
+        .b3-item h3 {
+            color: #d87093; /* Pink sedang */
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+        .b3-item p {
+            font-size: 1.1em;
+        }
+
+        /* Footer dan Copyright */
+        footer {
+            padding: 15px;
+            margin-top: 30px;
+            color: #c71585;
+            text-align: center;
+            font-size: 1em;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-top: 2px solid #ffb6c1;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .warning-box {
+            background-color: #f7a2a2; /* Merah muda peringatan */
+            color: #8b0000; /* Merah tua */
+            padding: 15px;
+            border-left: 7px solid #d9534f; /* Garis lebih tebal */
+            margin: 20px 0;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        /* Efek Interaktif */
+        .b3-item:hover {
+            transform: translateY(-5px); /* Sedikit naik */
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            box-shadow: 0 8px 15px rgba(255, 182, 193, 0.6); /* Bayangan pink saat hover */
+        }
+
+        /* Gaya Tombol (Simulasi Sakura mekar) */
+        .sakura-button {
+            display: inline-block;
+            background-color: #ffc0cb; /* Pink cerah */
+            color: #8b0000;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px; /* Lebih membulat */
+            margin-top: 25px;
+            transition: background-color 0.3s, transform 0.2s;
+            border: 2px solid #ff69b4;
+            font-weight: bold;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sakura-button:hover {
+            background-color: #ff69b4; /* Pink lebih gelap saat hover */
+            color: white;
+            transform: scale(1.05); /* Sedikit membesar */
+            box-shadow: 0 6px 15px rgba(255, 105, 180, 0.4);
+        }
+
+        /* --- Animasi Bunga Sakura Berjatuhan --- */
+        .falling-petals {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Agar tidak mengganggu interaksi mouse */
+            z-index: 9999; /* Pastikan di paling depan */
+        }
+
+        .petal {
+            position: absolute;
+            background-color: #ffb6c1; /* Pink muda */
+            opacity: 0.8;
+            border-radius: 50%;
+            animation: fall linear infinite;
+            pointer-events: none;
+            box-shadow: 0 0 5px rgba(255, 182, 193, 0.5);
+        }
+
+        /* Variasi ukuran dan warna kelopak */
+        .petal:nth-child(even) {
+            background-color: #ffc0cb;
+            opacity: 0.7;
+        }
+        .petal:nth-child(3n) {
+            background-color: #fce4ec;
+            opacity: 0.9;
+        }
+
+        /* Keyframes untuk animasi jatuh */
+        @keyframes fall {
+            0% {
+                transform: translateY(-10%) rotateZ(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotateZ(720deg); /* Jatuh ke bawah viewport dan berputar */
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="falling-petals"></div> <div class="container">
+        <header>
+            <h1>🌸 B3: Bahaya di Balik Keindahan Sehari-hari 🌸</h1>
+            <p>Memahami dan Mengelola Limbah Bahan Berbahaya dan Beracun untuk Lingkungan yang Lebih Baik.</p>
+        </header>
+
+        <section>
+            <h2 class="section-title">Apa Itu Limbah B3?</h2>
+            <p>
+                <strong>Limbah Bahan Berbahaya dan Beracun (B3)</strong> adalah sisa suatu usaha dan/atau kegiatan yang mengandung zat, energi, dan/atau komponen lain yang secara langsung maupun tidak langsung dapat mencemarkan dan/atau merusak lingkungan hidup, dan/atau membahayakan kesehatan, kelangsungan hidup manusia serta makhluk hidup lain.
+            </p>
+            <p class="warning-box">
+                ⚠️ PENTING: Limbah B3 adalah sampah yang tidak boleh dibuang sembarangan! Pengelolaannya memerlukan perhatian khusus untuk mencegah dampak negatif pada lingkungan dan kesehatan.
+            </p>
+
+            <h2 class="section-title">Contoh Limbah B3 di Rumah Tangga 🏠</h2>
+            <p>Tanpa kita sadari, banyak benda yang kita gunakan sehari-hari berpotensi menjadi limbah B3 jika sudah habis atau rusak. Mari kita kenali beberapa di antaranya:</p>
+            
+            <div class="b3-item">
+                <h3>1. Baterai Bekas (AA, AAA, Laptop, HP)</h3>
+                <p>Mengandung logam berat seperti merkuri (Hg), kadmium (Cd), dan timbal (Pb) yang sangat berbahaya. Jika dibuang ke tanah, dapat mencemari air tanah dan tanah itu sendiri, berdampak buruk pada ekosistem dan kesehatan manusia.</p>
+            </div>
+            
+            <div class="b3-item">
+                <h3>2. Lampu Hemat Energi (LHE) / Bohlam CFL Bekas</h3>
+                <p>Meskipun efisien, lampu jenis ini mengandung sedikit uap merkuri. Jangan pernah memecahkan lampu bekas! Merkuri dapat menguap dan terhirup. Sebaiknya buang di tempat khusus atau fasilitas daur ulang.</p>
+            </div>
+
+            <div class="b3-item">
+                <h3>3. Produk Pembersih & Kimia Rumah Tangga Kadaluarsa/Bekas</h3>
+                <p>Pembersih lantai, pemutih pakaian, pembasmi serangga, cat, atau thinner mengandung bahan kimia korosif, iritan, dan beracun. Membuangnya ke saluran air dapat merusak ekosistem air dan mengganggu proses pengolahan limbah.</p>
+            </div>
+            
+            <div class="b3-item">
+                <h3>4. Obat-obatan dan Kosmetik Kadaluarsa</h3>
+                <p>Residu obat dapat mencemari air dan memicu resistensi antibiotik pada mikroorganisme. Beberapa kosmetik juga mengandung bahan kimia yang tidak ramah lingkungan jika dibuang sembarangan.</p>
+            </div>
+            
+            <p style="text-align: center;">
+                <a href="#" class="sakura-button">Pelajari Lebih Lanjut Cara Pembuangan yang Tepat</a>
+            </p>
+
+        </section>
+
+        <section>
+             <h2 class="section-title">Bagaimana Cara Mengelola Limbah B3 dari Rumah? 💖</h2>
+             <p>Langkah terbaik adalah **mengumpulkan** limbah B3 ini secara terpisah, **menyimpannya** di tempat yang aman (jauh dari jangkauan anak-anak dan hewan peliharaan), dan **menyerahkannya** ke fasilitas pengumpulan khusus. Fasilitas ini bisa berupa bank sampah yang menerima B3, drop-off point di toko ritel besar, atau program pengumpulan limbah khusus dari pemerintah daerah.</p>
+             <p>Dengan melakukan ini, kita berkontribusi pada perlindungan lingkungan dan kesehatan masyarakat. Setiap langkah kecil sangat berarti!</p>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 | Website Edukasi Limbah B3. Dibuat dengan kepedulian oleh **Wisnu**.</p>
+        </footer>
+    </div>
+
+    <script>
+        // JavaScript untuk Animasi Bunga Sakura Berjatuhan
+        const fallingPetals = document.querySelector('.falling-petals');
+        const numPetals = 30; // Jumlah kelopak yang berjatuhan
+
+        for (let i = 0; i < numPetals; i++) {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            
+            // Ukuran acak untuk variasi
+            const size = Math.random() * 15 + 10; // Ukuran antara 10px dan 25px
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size}px`;
+
+            // Posisi awal acak
+            petal.style.left = `${Math.random() * 100}vw`; // Dari kiri ke kanan
+            
+            // Durasi animasi acak untuk variasi kecepatan
+            const animationDuration = Math.random() * 10 + 5; // Durasi antara 5s dan 15s
+            petal.style.animationDuration = `${animationDuration}s`;
+
+            // Delay animasi acak agar tidak jatuh bersamaan
+            const animationDelay = Math.random() * 10; // Delay hingga 10s
+            petal.style.animationDelay = `${animationDelay}s`;
+
+            fallingPetals.appendChild(petal);
+        }
+
+        // Interaktivitas Tombol
+        document.querySelector('.sakura-button').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert("Informasi Pedoman Pembuangan yang lebih detail akan segera hadir di sini! Terima kasih atas partisipasi Anda dalam menjaga lingkungan. 🌸");
+        });
+    </script>
+</body>
+</html>
